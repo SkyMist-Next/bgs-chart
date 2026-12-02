@@ -61,6 +61,9 @@ storage classes and capacity before installation. One public LoadBalancer Servic
 straight to the Pods, which terminate TLS. Internal health listens on 8081.
 Environment-specific settings go in `publicService.loadBalancerClass`, `.labels` and
 `.annotations`; the chart always adds the external-dns hostname annotation.
+Behind Gcore Edge Proxy, also set `publicService.proxyProtocol: v2` and
+`publicService.trustedProxyConfigMap.name: skymist-trusted-proxy-networks`, and
+point DNS at the protected address; see [Behind Gcore Edge Proxy](#behind-gcore-edge-proxy).
 
 Optional `webAuthUrl` overrides the advertised HTTPS login base URL, including a
 forwarded port; it must end in `/bnetserver/login/`. When empty, the chart uses
@@ -199,7 +202,29 @@ updates without a restart. Keep Secret updates mutable and verify renewed certif
 
 ### Source addresses and IP bans
 
-`security.ipBansEnabled` defaults to `true`; account bans and suspensions remain active. The frontend must observe the client source IP; web login checks that address from its server-issued ticket. The public Service uses `externalTrafficPolicy: Cluster` so every node announcing its address serves both ports (see [ADR 0001](docs/adr/0001-public-bgs-traffic-bypasses-gateway-api.md)); its load balancer must therefore forward without SNAT. With Cilium, set `publicService.annotations` to `service.cilium.io/forwarding-mode: dsr` (requires `bpf-lb-mode-annotation` and native routing). Chart 3.0.0 removed the Gateway API resources and PROXY v2 mode and renamed `gateway.*` to `publicService.*`; stale `gateway` values fail rendering. Set `security.ipBansEnabled=false` to disable enforcement without deleting bans.
+`security.ipBansEnabled` defaults to `true`; account bans and suspensions remain active. The frontend must observe the client source IP; web login checks that address from its server-issued ticket. The public Service uses `externalTrafficPolicy: Cluster` so every node announcing its address serves both ports (see [ADR 0001](docs/adr/0001-public-bgs-traffic-bypasses-gateway-api.md)); its load balancer must therefore forward without SNAT. With Cilium, set `publicService.annotations` to `service.cilium.io/forwarding-mode: dsr` (requires `bpf-lb-mode-annotation` and native routing). Chart 3.0.0 removed the Gateway API resources and renamed `gateway.*` to `publicService.*`; stale `gateway` values fail rendering. Its PROXY v2 mode needed Envoy Gateway; chart 3.1.0 brings PROXY v2 back for a TCP proxy outside the cluster (see [ADR 0003](docs/adr/0003-frontend-takes-proxy-v2-from-gcore-edge-proxy.md)). Set `security.ipBansEnabled=false` to disable enforcement without deleting bans.
+
+#### Behind Gcore Edge Proxy
+
+Gcore Edge Proxy opens its own TCP connections to the public Service, so every client would appear to come from a Gcore edge server. The frontend then takes the client address from a PROXY v2 header that Gcore sends before the TLS handshake. With `publicService.proxyProtocol: v2` the frontend accepts connections on 1119 only from trusted proxy networks and closes any that do not start with a valid header. REST needs no header: web login checks the address stored in the login ticket.
+
+1. Create the BGS edge profile by hand in the Gcore portal; the SkyMist operator manages only the realms' profile. Use the Generic TCP Server profile with the public Service's IPv4 address as the origin, and map TCP 1119 with PROXY protocol v2 and TCP 443 with PROXY protocol off (TLS passes through to REST). Note the protected address Gcore assigns.
+2. Make sure ConfigMap `skymist-trusted-proxy-networks` exists in the release namespace. The SkyMist operator writes it, with Gcore's published edge networks under key `trusted-networks`, when its realm network mode is `GcoreEdgeProxy`. The mount is not optional, so frontend Pods stay in `ContainerCreating` until it exists.
+3. Lower the TTL of the `publicService.hostname` record, then upgrade with:
+
+   ```yaml
+   publicService:
+     proxyProtocol: v2
+     trustedProxyConfigMap:
+       name: skymist-trusted-proxy-networks
+     annotations:
+       # Keep the existing annotations (DSR, Maglev, ...).
+       external-dns.alpha.kubernetes.io/target: <protected address>
+   ```
+
+   From then on the frontend drops direct connections, so clients that still resolve the old address fail until their DNS cache expires. The frontend rereads the list every 30 seconds and keeps the last good one when the file is missing, empty or invalid. `publicService.trustedProxyCIDRs` adds networks that are fixed at startup; v2 needs at least one of the two sources, or rendering fails.
+4. Publish no AAAA record for the hostname. Gcore Edge Proxy is IPv4 only, and IPv6 clients would reach the Service directly and be dropped.
+5. Keep DSR. The frontend trusts a connection only when its TCP peer is a Gcore edge server, so it must see that peer's real address. Never add node or Pod networks to the trusted list to make up for SNAT: every direct connection would then come from a trusted address and could forge any client address.
 
 REST terminates HTTPS in BGS to preserve legacy client header casing. The existing REST leaf Secret is mounted read-only and reloaded every 30 seconds. Health probes remain HTTP on 8081. IP bans work with TLS passthrough because REST uses the frontend address stored in each login ticket, rather than its HTTPS peer. Upgrading from HTTP backends briefly interrupts login; roll back the full Helm release to restore both transport ends together.
 ## Sequelize query traces
