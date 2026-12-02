@@ -6,4 +6,4 @@ Frontend (1119) and REST (443) are exposed through one plain `LoadBalancer` Serv
 
 - **`externalTrafficPolicy: Local` with frontend and REST Pods pinned to the same nodes**: correct only while the scheduler keeps them together; any reschedule refuses connections again.
 - **Separate addresses for 1119 and 443**: the client reaches both through one hostname.
-- **`Cluster` with SNAT, or a PROXY v2 gateway**: SNAT hides the client IP; PROXY v2 needs Envoy Gateway in front of the frontend, which the cluster does not run.
+- **`Cluster` with SNAT, or a PROXY v2 gateway**: SNAT hides the client IP; PROXY v2 needs Envoy Gateway in front of the frontend, which the cluster does not run. [ADR 0003](0003-frontend-takes-proxy-v2-from-gcore-edge-proxy.md) amends this: Gcore Edge Proxy sends the header from outside the cluster.
