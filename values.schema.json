@@ -275,7 +275,7 @@
       },
       "then": {
         "properties": {
-          "gateway": {
+          "publicService": {
             "properties": {
               "frontendSecret": {
                 "minLength": 1

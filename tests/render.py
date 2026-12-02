@@ -163,6 +163,11 @@ for enabled in ['true', 'false']:
             assert env['BGS_IP_BANS_ENABLED'] == enabled
 print('Default and disabled IP bans passed')
 
+# The schema requires both TLS Secrets when certificate issuance is off.
+result = subprocess.run(cmd + ['--set', 'certificate.enabled=false,publicService.frontendSecret=,publicService.restSecret=external-rest'], capture_output=True)
+assert result.returncode != 0 and b'/publicService/frontendSecret' in result.stderr
+print('External TLS Secret schema rule passed')
+
 # Chart 3.0.0 renamed gateway.* to publicService.*; stale values must fail loudly.
 result = subprocess.run(cmd + ['--set', 'gateway.hostname=stale'], capture_output=True)
 assert result.returncode != 0 and b'renamed to publicService' in result.stderr
