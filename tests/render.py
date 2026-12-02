@@ -89,7 +89,8 @@ for profile, replicas in [('local', 1), ('production', 2)]:
         env = {e['name']: e.get('value') for e in pod['containers'][0]['env']}
         assert 'BGS_SQL_LOG_FILE' not in env
         assert env['BGS_IP_BANS_ENABLED'] == 'true'
-        assert not {'BGS_PROXY_PROTOCOL', 'BGS_TRUSTED_PROXY_CIDRS', 'BGS_TRUSTED_HTTP_PROXY_CIDRS'} & env.keys()
+        assert not {'BGS_PROXY_PROTOCOL', 'BGS_TRUSTED_PROXY_CIDRS', 'BGS_TRUSTED_PROXY_CIDRS_FILE', 'BGS_TRUSTED_HTTP_PROXY_CIDRS'} & env.keys()
+        assert not any(v['name'] == 'trusted-proxies' for v in pod['volumes'])
         assert env['BGS_TLS_SERVER_NAME'] == 'bgs.example'
         assert env['BGS_TLS'] == ('true' if frontend else 'false')
         assert pod['automountServiceAccountToken'] is False
@@ -162,6 +163,51 @@ for enabled in ['true', 'false']:
             env = {e['name']: e.get('value') for e in d['spec']['template']['spec']['containers'][0]['env']}
             assert env['BGS_IP_BANS_ENABLED'] == enabled
 print('Default and disabled IP bans passed')
+
+# PROXY v2 reaches only the frontend, which keeps TLS and needs a trusted network source.
+PROXY_ENV = {'BGS_PROXY_PROTOCOL', 'BGS_TRUSTED_PROXY_CIDRS', 'BGS_TRUSTED_PROXY_CIDRS_FILE', 'BGS_TRUSTED_HTTP_PROXY_CIDRS'}
+def proxy_render(*values):
+    args = cmd + ['--set', 'publicService.proxyProtocol=v2']
+    for value in values:
+        args += ['--set-json', value]
+    return [d for d in yaml.safe_load_all(subprocess.check_output(args)) if d and d['kind'] == 'Deployment']
+for deployments in [proxy_render('publicService.trustedProxyCIDRs=["192.0.2.0/24","2001:db8::/32"]'),
+                    proxy_render('publicService.trustedProxyConfigMap={"name":"skymist-trusted-proxy-networks","key":"trusted-networks"}'),
+                    proxy_render('publicService.trustedProxyCIDRs=["192.0.2.0/24"]', 'publicService.trustedProxyConfigMap={"name":"edge","key":"networks.txt"}')]:
+    for d in deployments:
+        pod = d['spec']['template']['spec']
+        container = pod['containers'][0]
+        env = {e['name']: e.get('value') for e in container['env']}
+        volumes = [v for v in pod['volumes'] if v['name'] == 'trusted-proxies']
+        mounts = [m for m in container['volumeMounts'] if m['name'] == 'trusted-proxies']
+        if not d['metadata']['name'].endswith('-frontend'):
+            assert not PROXY_ENV & env.keys() and not volumes and not mounts
+            continue
+        assert env['BGS_PROXY_PROTOCOL'] == 'v2' and env['BGS_TLS'] == 'true'
+        assert 'BGS_TRUSTED_HTTP_PROXY_CIDRS' not in env
+        cidrs = env.get('BGS_TRUSTED_PROXY_CIDRS')
+        assert cidrs is None or json.loads(cidrs) in (['192.0.2.0/24', '2001:db8::/32'], ['192.0.2.0/24'])
+        if 'BGS_TRUSTED_PROXY_CIDRS_FILE' not in env:
+            assert cidrs and not volumes and not mounts
+            continue
+        config_map = volumes[0]['configMap']
+        key = config_map['items'][0]['key']
+        assert config_map['optional'] is False and config_map['items'] == [{'key': key, 'path': key}]
+        assert (config_map['name'], key) in [('skymist-trusted-proxy-networks', 'trusted-networks'), ('edge', 'networks.txt')]
+        assert env['BGS_TRUSTED_PROXY_CIDRS_FILE'] == '/config/trusted-proxies/' + key
+        assert mounts == [{'name': 'trusted-proxies', 'mountPath': '/config/trusted-proxies', 'readOnly': True}]
+for invalid in [[], ['--set', 'publicService.trustedProxyConfigMap.name='], ['--set-json', 'publicService.trustedProxyCIDRs=[]']]:
+    result = subprocess.run(cmd + ['--set', 'publicService.proxyProtocol=v2'] + invalid, capture_output=True)
+    assert result.returncode != 0 and b'publicService.trustedProxyCIDRs or publicService.trustedProxyConfigMap.name' in result.stderr
+for invalid in ['publicService.proxyProtocol=v1', 'publicService.trustedProxyConfigMap.key=a/b']:
+    result = subprocess.run(cmd + ['--set', invalid], capture_output=True)
+    assert result.returncode != 0 and (b'proxyProtocol' in result.stderr or b'trustedProxyConfigMap' in result.stderr)
+# Job names hash every value, so compare the workloads and Services only.
+def workloads(args):
+    return [d for d in yaml.safe_load_all(subprocess.check_output(args)) if d and d['kind'] in ('Deployment', 'Service')]
+off = workloads(cmd + ['--set', 'publicService.trustedProxyConfigMap.name=edge', '--set-json', 'publicService.trustedProxyCIDRs=["192.0.2.0/24"]'])
+assert off == workloads(cmd), 'Sources without proxyProtocol=v2 change nothing'
+print('Frontend-only PROXY v2 with static CIDRs or the trusted network ConfigMap passed')
 
 # The schema requires both TLS Secrets when certificate issuance is off.
 result = subprocess.run(cmd + ['--set', 'certificate.enabled=false,publicService.frontendSecret=,publicService.restSecret=external-rest'], capture_output=True)

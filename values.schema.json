@@ -256,6 +256,36 @@
           "additionalProperties": {
             "type": "string"
           }
+        },
+        "proxyProtocol": {
+          "enum": [
+            "off",
+            "v2"
+          ]
+        },
+        "trustedProxyCIDRs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "trustedProxyConfigMap": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "key"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "key": {
+              "type": "string",
+              "pattern": "^[-._a-zA-Z0-9]+$"
+            }
+          }
         }
       }
     }
