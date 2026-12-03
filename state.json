@@ -513,7 +513,7 @@
     "healthySince": null,
     "lastObserved": null,
     "release": "582db64d7796c03ff94c3a7d7ba4f5d763fbd47e69ca2e7c49edb6f47d2f15c2",
-    "revision": null,
+    "revision": "58ef84e97920fa0e44c8a5e95d0b8871606a8dde",
     "started": 1796318000
   },
   "releases": {
@@ -740,6 +740,7 @@
         "20261108000000-admin-request-list-index.js"
       ],
       "service": "bgs",
+      "snapshot": "58ef84e97920fa0e44c8a5e95d0b8871606a8dde",
       "sourceSha": "73c62b80d00d907d8b11cca7aeff7f3c02e980d5"
     },
     "67b7f49900ba73465300911db3b3692de5347b95b07860064d85202fccef250c": {
