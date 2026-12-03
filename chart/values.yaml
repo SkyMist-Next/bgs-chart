@@ -30,6 +30,18 @@ publicService:
   loadBalancerClass: ''
   labels: {}
   annotations: {}
+  # PROXY v2 on the frontend (1119) only, for a TCP proxy such as Gcore Edge
+  # Proxy. With v2 the frontend accepts connections only from trusted proxy
+  # networks, which must send the header; set at least one source below.
+  proxyProtocol: 'off'
+  # Fixed at frontend startup.
+  trustedProxyCIDRs: []
+  # A ConfigMap in the release namespace, one CIDR per line, reloaded every
+  # 30 s. The SkyMist operator writes skymist-trusted-proxy-networks in its
+  # Gcore mode. The mount is not optional: the frontend waits for it.
+  trustedProxyConfigMap:
+    name: ''
+    key: trusted-networks
 rabbitmq:
   replicas: 3
   image: rabbitmq:4.3.6-management

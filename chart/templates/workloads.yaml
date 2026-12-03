@@ -1,5 +1,12 @@
 {{- $name := include "bgs.name" . }}
 {{- $sqlLogging := .Values.logging.sql.enabled }}
+{{- $public := .Values.publicService }}
+{{- $proxyV2 := eq ($public.proxyProtocol | default "off") "v2" }}
+{{- $trustedConfigMap := $public.trustedProxyConfigMap | default dict }}
+{{- $trustedFile := and $proxyV2 $trustedConfigMap.name }}
+{{- if and $proxyV2 (not $public.trustedProxyCIDRs) (not $trustedConfigMap.name) }}
+{{- fail "publicService.proxyProtocol=v2 requires publicService.trustedProxyCIDRs or publicService.trustedProxyConfigMap.name" }}
+{{- end }}
 {{- range $service, $settings := .Values.services }}
 {{- $component := $service | replace "_" "-" }}
 {{- $replicas := int (dig "replicas" $.Values.replicas $settings) }}
@@ -80,6 +87,15 @@ spec:
             - {name: BGS_TLS_SERVER_NAME, value: {{ $.Values.publicService.hostname | quote }}}
             - {name: BGS_TLS, value: {{ or (eq $service "frontend") (eq $service "rest") | quote }}}
             - {name: BGS_PORT, value: {{ ternary "8080" "1119" (eq $service "rest") | quote }}}
+            {{- if and $proxyV2 (eq $service "frontend") }}
+            - {name: BGS_PROXY_PROTOCOL, value: v2}
+            {{- with $public.trustedProxyCIDRs }}
+            - {name: BGS_TRUSTED_PROXY_CIDRS, value: {{ . | toJson | quote }}}
+            {{- end }}
+            {{- if $trustedFile }}
+            - {name: BGS_TRUSTED_PROXY_CIDRS_FILE, value: {{ printf "/config/trusted-proxies/%s" $trustedConfigMap.key | quote }}}
+            {{- end }}
+            {{- end }}
             - {name: WEB_AUTH_URL, value: {{ default (printf "https://%s/bnetserver/login/" (required "publicService.hostname required" $.Values.publicService.hostname)) $.Values.webAuthUrl | quote }}}
             - name: DATABASE_URL
               valueFrom:
@@ -107,6 +123,9 @@ spec:
             {{- if or (eq $service "frontend") (eq $service "rest") }}
             - {name: certs, mountPath: /usr/src/app/certs, readOnly: true}
             {{- end }}
+            {{- if and $trustedFile (eq $service "frontend") }}
+            - {name: trusted-proxies, mountPath: /config/trusted-proxies, readOnly: true}
+            {{- end }}
       volumes:
         - name: config
           configMap: {name: {{ $name }}-config}
@@ -117,6 +136,11 @@ spec:
         {{- if or (eq $service "frontend") (eq $service "rest") }}
         - name: certs
           secret: {secretName: {{ include "bgs.tlsSecret" (merge (dict "endpoint" (ternary "restSecret" "frontendSecret" (eq $service "rest"))) $) | quote }}, defaultMode: 0440, items: [{key: tls.crt, path: tls.crt}, {key: tls.key, path: tls.key}]}
+        {{- end }}
+        {{- if and $trustedFile (eq $service "frontend") }}
+        # Not optional: the frontend must not start on a list it cannot read.
+        - name: trusted-proxies
+          configMap: {name: {{ $trustedConfigMap.name | quote }}, optional: false, items: [{key: {{ $trustedConfigMap.key | quote }}, path: {{ $trustedConfigMap.key | quote }}}]}
         {{- end }}
 {{- if gt $replicas 1 }}
 ---

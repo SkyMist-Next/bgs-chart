@@ -1,7 +1,7 @@
 {
-  "chartSha": "555bbc8e238aa390473824fbb716b3678aef5568",
+  "chartSha": "47f8fe97084051900482263aef4d83cb9a755ad3",
   "deploymentContract": 2,
-  "id": "a55b9bf5fcf1e9c491ad8579ea671e15f252734da24fb6bef34b639d23612d07",
+  "id": "582db64d7796c03ff94c3a7d7ba4f5d763fbd47e69ca2e7c49edb6f47d2f15c2",
   "image": "registry.neomatik.eu/skymist/bgs@sha256:6329bbbfe47e1e15af919af630ec440fc25f433cb56811a2776f76d186413b2f",
   "provides": {
     "account-schema": 1,
