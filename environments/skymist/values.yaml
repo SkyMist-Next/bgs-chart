@@ -15,12 +15,16 @@ imagePullSecrets:
 publicService:
   annotations:
     external-dns.alpha.kubernetes.io/cloudflare-proxied: 'false'
+    external-dns.alpha.kubernetes.io/target: 178.107.8.95
     service.cilium.io/forwarding-mode: dsr
     service.cilium.io/lb-algorithm: maglev
   hostname: bnet.neomatik.eu
   labels:
     scope: public
   loadBalancerClass: io.cilium/bgp-control-plane
+  proxyProtocol: v2
+  trustedProxyConfigMap:
+    name: skymist-trusted-proxy-networks
 rabbitmq:
   replicas: 3
   storageClass: ssd-block
