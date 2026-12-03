@@ -511,7 +511,7 @@
   "pending": {
     "deadline": 1796319800,
     "healthySince": 1796318261,
-    "lastObserved": 1796318261,
+    "lastObserved": 1796318278,
     "release": "582db64d7796c03ff94c3a7d7ba4f5d763fbd47e69ca2e7c49edb6f47d2f15c2",
     "revision": "58ef84e97920fa0e44c8a5e95d0b8871606a8dde",
     "started": 1796318000
