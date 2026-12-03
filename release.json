@@ -1,8 +1,8 @@
 {
   "chartSha": "782f4747345443079da1d2025f2e3bc2e65f1076",
   "deploymentContract": 2,
-  "id": "c69777a0729d1af586b08dd55401208e4e60f732ee246055258f8fb2853e1f4f",
-  "image": "registry.neomatik.eu/skymist/bgs@sha256:6329bbbfe47e1e15af919af630ec440fc25f433cb56811a2776f76d186413b2f",
+  "id": "2cc3367478fe7bf0b86b2511e7833069545db246abc09bf26218c931d1f7c719",
+  "image": "registry.neomatik.eu/skymist/bgs@sha256:fef6f00264f4c32b7051960bcfc7ba3b396d09065aa1c636f22cd4b2bcc4e5c8",
   "provides": {
     "account-schema": 1,
     "admin-request-protocol": 1,
@@ -15,7 +15,7 @@
     }
   },
   "runAttempt": 1,
-  "runId": 47152984677,
+  "runId": 47218808453,
   "schemaMigrations": [
     "20180807123421-create-account.js",
     "20180807124823-create-game-account.js",
@@ -35,5 +35,5 @@
     "20261108000000-admin-request-list-index.js"
   ],
   "service": "bgs",
-  "sourceSha": "73c62b80d00d907d8b11cca7aeff7f3c02e980d5"
+  "sourceSha": "fd35e5953ef9757172b74f75c102e90f538598d1"
 }
