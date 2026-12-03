@@ -1096,6 +1096,50 @@
       "snapshot": "8c3c47a3ded3b37a4a65847361b3175d4a26a454",
       "sourceSha": "f66d354d2802768209ed8ca30168a2f48b6978ad"
     },
+    "c69777a0729d1af586b08dd55401208e4e60f732ee246055258f8fb2853e1f4f": {
+      "archive": "3cfe3299b5713cdfa1d41454ed94ad43309d0bd9",
+      "chartSha": "782f4747345443079da1d2025f2e3bc2e65f1076",
+      "deploymentContract": 2,
+      "id": "c69777a0729d1af586b08dd55401208e4e60f732ee246055258f8fb2853e1f4f",
+      "image": "registry.neomatik.eu/skymist/bgs@sha256:6329bbbfe47e1e15af919af630ec440fc25f433cb56811a2776f76d186413b2f",
+      "jobs": [
+        "skymist-bgs-bootstrap",
+        "skymist-bgs-migrate"
+      ],
+      "provides": {
+        "account-schema": 1,
+        "admin-request-protocol": 1,
+        "battlenet-15595": 1,
+        "battlenet-26972": 1
+      },
+      "requires": {
+        "operator": {
+          "realm-directory-schema": 4
+        }
+      },
+      "runAttempt": 1,
+      "runId": 47152984677,
+      "schemaMigrations": [
+        "20180807123421-create-account.js",
+        "20180807124823-create-game-account.js",
+        "20180807151827-add-account-id.js",
+        "20180904090832-add-expansion.js",
+        "20180904090839-add-billing.js",
+        "20180909163237-add-tutorial-data.js",
+        "20261102000000-administration.js",
+        "20261103000000-realm-gameplay.js",
+        "20261103000001-immutable-game-expansion.js",
+        "20261103000002-realm-permissions.js",
+        "20261103000003-staged-realm-reservations.js",
+        "20261103000004-realm-process-permits.js",
+        "20261103000005-game-account-options.js",
+        "20261103000006-account-restoration.js",
+        "20261105000000-wow-license-identity.js",
+        "20261108000000-admin-request-list-index.js"
+      ],
+      "service": "bgs",
+      "sourceSha": "73c62b80d00d907d8b11cca7aeff7f3c02e980d5"
+    },
     "c8b3a662a81f3677d500d6d55e14287f6594ca9f57c429ddda80f7e1abb2cf15": {
       "archive": "94c0c7dc6fc852197c2f35aa464641e7bb0057e4",
       "chartSha": "c5aa4ab509ad63c8e2e03c3e17b0668b3c0ef924",
