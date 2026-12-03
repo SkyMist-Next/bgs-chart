@@ -14,12 +14,6 @@ publicService:
     service.cilium.io/forwarding-mode: dsr
     service.cilium.io/lb-algorithm: maglev
     external-dns.alpha.kubernetes.io/cloudflare-proxied: "false"
-    # Gcore Edge Proxy profile skymist-bgs (2196): players reach BGS only through its
-    # protected address, IPv4 only, so external-dns publishes this A record and no AAAA.
-    external-dns.alpha.kubernetes.io/target: 178.107.8.95
-  proxyProtocol: v2
-  trustedProxyConfigMap:
-    name: skymist-trusted-proxy-networks
 image:
   repository: registry.neomatik.eu/skymist/bgs
   tag: cata-15595-39cce1323341@sha256:0824af1b0cfe42c635a6d054fad0d630da3a9d505a6f1a55ac91d1c36065ac98
