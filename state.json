@@ -582,7 +582,14 @@
   "enabled": true,
   "lastSuccessful": "2cc3367478fe7bf0b86b2511e7833069545db246abc09bf26218c931d1f7c719",
   "paused": null,
-  "pending": null,
+  "pending": {
+    "deadline": 1796371208,
+    "healthySince": null,
+    "lastObserved": null,
+    "release": "570fb06b27c66785554e157045f3dbf3819ea101d811aa1c364b037079c34f63",
+    "revision": null,
+    "started": 1796369408
+  },
   "releases": {
     "08ef4a1ffa3ea904bffad68acef666f7d0b0af15cb91060c6e8fd706aafa2936": {
       "archive": "da3bb5d2013eb0db16707d55dc1477019a087e4b",
