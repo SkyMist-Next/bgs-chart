@@ -1,7 +1,7 @@
 apiVersion: v1
 data:
-  attempt: 1796337570:47219319281:1
-  release: 2cc3367478fe7bf0b86b2511e7833069545db246abc09bf26218c931d1f7c719
+  attempt: 1796369408:47289399518:1
+  release: 570fb06b27c66785554e157045f3dbf3819ea101d811aa1c364b037079c34f63
 kind: ConfigMap
 metadata:
   annotations:
