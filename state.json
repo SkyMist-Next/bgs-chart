@@ -810,6 +810,50 @@
       "snapshot": "b1c2d3452a2496ed9b72f8cd63480e470b5285a9",
       "sourceSha": "92154698780f5254ebab7b489873364758d106db"
     },
+    "570fb06b27c66785554e157045f3dbf3819ea101d811aa1c364b037079c34f63": {
+      "archive": "cd6b91525bea6b4e5bfb01a0c0abdebf7625c0db",
+      "chartSha": "782f4747345443079da1d2025f2e3bc2e65f1076",
+      "deploymentContract": 2,
+      "id": "570fb06b27c66785554e157045f3dbf3819ea101d811aa1c364b037079c34f63",
+      "image": "registry.neomatik.eu/skymist/bgs@sha256:59c6b98ee4bf5cdc1f4afd913fd201e557ac5c2670d492ee362edba17b68858a",
+      "jobs": [
+        "skymist-bgs-bootstrap",
+        "skymist-bgs-migrate"
+      ],
+      "provides": {
+        "account-schema": 1,
+        "admin-request-protocol": 1,
+        "battlenet-15595": 1,
+        "battlenet-26972": 1
+      },
+      "requires": {
+        "operator": {
+          "realm-directory-schema": 4
+        }
+      },
+      "runAttempt": 1,
+      "runId": 47288993528,
+      "schemaMigrations": [
+        "20180807123421-create-account.js",
+        "20180807124823-create-game-account.js",
+        "20180807151827-add-account-id.js",
+        "20180904090832-add-expansion.js",
+        "20180904090839-add-billing.js",
+        "20180909163237-add-tutorial-data.js",
+        "20261102000000-administration.js",
+        "20261103000000-realm-gameplay.js",
+        "20261103000001-immutable-game-expansion.js",
+        "20261103000002-realm-permissions.js",
+        "20261103000003-staged-realm-reservations.js",
+        "20261103000004-realm-process-permits.js",
+        "20261103000005-game-account-options.js",
+        "20261103000006-account-restoration.js",
+        "20261105000000-wow-license-identity.js",
+        "20261108000000-admin-request-list-index.js"
+      ],
+      "service": "bgs",
+      "sourceSha": "88617bdc89156618c3cb2a91e4a40a1148fd59e2"
+    },
     "582db64d7796c03ff94c3a7d7ba4f5d763fbd47e69ca2e7c49edb6f47d2f15c2": {
       "archive": "1c937cd3da0d5bd3eb18f02aa2de2324fa9c583b",
       "chartSha": "47f8fe97084051900482263aef4d83cb9a755ad3",
