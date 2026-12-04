@@ -56,6 +56,43 @@
       "service": "bgs",
       "sourceSha": "bcf5d7263f262682ddf0c50059da4a51d590ac58"
     },
+    "2988f860e59f812d61403bfedd1280b75e5d067c044ea49a22e565e7d5d4b515": {
+      "deploymentContract": 2,
+      "image": "registry.neomatik.eu/skymist/bgs@sha256:59c6b98ee4bf5cdc1f4afd913fd201e557ac5c2670d492ee362edba17b68858a",
+      "provides": {
+        "account-schema": 1,
+        "admin-request-protocol": 1,
+        "battlenet-15595": 1,
+        "battlenet-26972": 1
+      },
+      "requires": {
+        "operator": {
+          "realm-directory-schema": 4
+        }
+      },
+      "runAttempt": 1,
+      "runId": 47288993528,
+      "schemaMigrations": [
+        "20180807123421-create-account.js",
+        "20180807124823-create-game-account.js",
+        "20180807151827-add-account-id.js",
+        "20180904090832-add-expansion.js",
+        "20180904090839-add-billing.js",
+        "20180909163237-add-tutorial-data.js",
+        "20261102000000-administration.js",
+        "20261103000000-realm-gameplay.js",
+        "20261103000001-immutable-game-expansion.js",
+        "20261103000002-realm-permissions.js",
+        "20261103000003-staged-realm-reservations.js",
+        "20261103000004-realm-process-permits.js",
+        "20261103000005-game-account-options.js",
+        "20261103000006-account-restoration.js",
+        "20261105000000-wow-license-identity.js",
+        "20261108000000-admin-request-list-index.js"
+      ],
+      "service": "bgs",
+      "sourceSha": "88617bdc89156618c3cb2a91e4a40a1148fd59e2"
+    },
     "2e9ecdad106a42fe1159c49ce55a06de8505a298c0fca0c9200abe8743b382af": {
       "deploymentContract": 2,
       "image": "registry.neomatik.eu/skymist/bgs@sha256:603c465b166e211af0c64a66079b60e5b8e0489fc272246a02031d06529bb7fe",
