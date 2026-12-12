@@ -759,7 +759,7 @@
     "healthySince": null,
     "lastObserved": null,
     "release": "6c5940eb86eee5e89c9b6c5a80bc4666b4d5fb3f8da61bdc51dc5c5fae8860ff",
-    "revision": null,
+    "revision": "d717e6182c37a08ea9269b9e636543bc3825def2",
     "started": 1797077907
   },
   "releases": {
@@ -1275,6 +1275,7 @@
         "20261213000003-account-logins.js"
       ],
       "service": "bgs",
+      "snapshot": "d717e6182c37a08ea9269b9e636543bc3825def2",
       "sourceSha": "6c9177d61dd966107726c660fd027fd6e1027bef"
     },
     "70da5c6e6e4f0177390a33491b3e44673c96d1317c549c85e542c8a8ab72e65d": {
