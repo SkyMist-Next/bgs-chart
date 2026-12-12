@@ -852,7 +852,7 @@
     "healthySince": null,
     "lastObserved": null,
     "release": "8fd492a30665e7b329e5ce5948ce8ad3ba3537d5997c0c7421bf2508ee7e6d79",
-    "revision": null,
+    "revision": "4409eee2bfc427ddfb0c43b01a78e10201ead018",
     "started": 1797092566
   },
   "releases": {
@@ -1656,6 +1656,7 @@
         "20261214000000-support-list-indexes.js"
       ],
       "service": "bgs",
+      "snapshot": "4409eee2bfc427ddfb0c43b01a78e10201ead018",
       "sourceSha": "10dfb827047449461673d35e636874713416e11c"
     },
     "a55b9bf5fcf1e9c491ad8579ea671e15f252734da24fb6bef34b639d23612d07": {
