@@ -801,6 +801,58 @@
   "paused": null,
   "pending": null,
   "releases": {
+    "01ad46c0686ef01780541636647a0e79816c93f412678d659562a435023e6bb9": {
+      "archive": "6ef411dfec26ac20078f4c01c6d721dd168c3ac6",
+      "chartSha": "782f4747345443079da1d2025f2e3bc2e65f1076",
+      "deploymentContract": 2,
+      "id": "01ad46c0686ef01780541636647a0e79816c93f412678d659562a435023e6bb9",
+      "image": "registry.neomatik.eu/skymist/bgs@sha256:c71c7a89cf55d6f8ec78573728a57b40957a24f1d80d9735f2b4773c5b089227",
+      "jobs": [
+        "skymist-bgs-bootstrap",
+        "skymist-bgs-migrate"
+      ],
+      "provides": {
+        "account-schema": 1,
+        "admin-request-protocol": 1,
+        "battlenet-15595": 1,
+        "battlenet-26972": 1,
+        "journal-context-schema": 1,
+        "login-history-schema": 1,
+        "sanction-schema": 1,
+        "staff-schema": 1
+      },
+      "requires": {
+        "operator": {
+          "realm-directory-schema": 4
+        }
+      },
+      "runAttempt": 1,
+      "runId": 48974202900,
+      "schemaMigrations": [
+        "20180807123421-create-account.js",
+        "20180807124823-create-game-account.js",
+        "20180807151827-add-account-id.js",
+        "20180904090832-add-expansion.js",
+        "20180904090839-add-billing.js",
+        "20180909163237-add-tutorial-data.js",
+        "20261102000000-administration.js",
+        "20261103000000-realm-gameplay.js",
+        "20261103000001-immutable-game-expansion.js",
+        "20261103000002-realm-permissions.js",
+        "20261103000003-staged-realm-reservations.js",
+        "20261103000004-realm-process-permits.js",
+        "20261103000005-game-account-options.js",
+        "20261103000006-account-restoration.js",
+        "20261105000000-wow-license-identity.js",
+        "20261108000000-admin-request-list-index.js",
+        "20261213000000-support-staff.js",
+        "20261213000001-support-journal.js",
+        "20261213000002-support-sanctions.js",
+        "20261213000003-account-logins.js"
+      ],
+      "service": "bgs",
+      "sourceSha": "22f520629fcbc4c0b29ae81ebc27d0a6ba42b88b"
+    },
     "08ef4a1ffa3ea904bffad68acef666f7d0b0af15cb91060c6e8fd706aafa2936": {
       "archive": "da3bb5d2013eb0db16707d55dc1477019a087e4b",
       "chartSha": "91b9bd241f0aeb13aa33b8cf3ac8fcb50bdc7a9e",
