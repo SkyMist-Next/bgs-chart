@@ -1,8 +1,8 @@
 {
   "chartSha": "782f4747345443079da1d2025f2e3bc2e65f1076",
   "deploymentContract": 2,
-  "id": "9349cc9c86bdd41e23c775ef1a8d3b41829d5dc88844ac9e7ff364ee413827ae",
-  "image": "registry.neomatik.eu/skymist/bgs@sha256:98c03017281e7ff42b7fef3facc0d4d9bbe7532184a4964466199fdafd2bb043",
+  "id": "d4f8fe31e9f53921a1a920e962c65a76e1e13b898e7da417eb60c2e1f45b6140",
+  "image": "registry.neomatik.eu/skymist/bgs@sha256:ade942b95f7a4031875dc34167872194f0157d4beaa3dc34c443fd6973eeff34",
   "provides": {
     "account-schema": 1,
     "admin-request-protocol": 1,
@@ -20,7 +20,7 @@
     }
   },
   "runAttempt": 1,
-  "runId": 48998085881,
+  "runId": 49008942050,
   "schemaMigrations": [
     "20180807123421-create-account.js",
     "20180807124823-create-game-account.js",
@@ -42,8 +42,9 @@
     "20261213000001-support-journal.js",
     "20261213000002-support-sanctions.js",
     "20261213000003-account-logins.js",
-    "20261214000000-support-list-indexes.js"
+    "20261214000000-support-list-indexes.js",
+    "20261214000001-sanction-import.js"
   ],
   "service": "bgs",
-  "sourceSha": "ab19582edfce65b190c4848b7b08a642b0a8eabb"
+  "sourceSha": "4613c151ea5ab2e4a8b1efce0498f6e5efd915ed"
 }
