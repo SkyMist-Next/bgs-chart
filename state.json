@@ -948,7 +948,7 @@
     "healthySince": null,
     "lastObserved": null,
     "release": "d4f8fe31e9f53921a1a920e962c65a76e1e13b898e7da417eb60c2e1f45b6140",
-    "revision": null,
+    "revision": "edfb7ff828eab1953f0c36f2444c40c15aa284cf",
     "started": 1797099745
   },
   "releases": {
@@ -2135,6 +2135,7 @@
         "20261214000001-sanction-import.js"
       ],
       "service": "bgs",
+      "snapshot": "edfb7ff828eab1953f0c36f2444c40c15aa284cf",
       "sourceSha": "4613c151ea5ab2e4a8b1efce0498f6e5efd915ed"
     },
     "d63591ef894b77ee2c58b5b34fe9fb82a5cc0ab4739d622fbdffcc6706ac9b28": {
