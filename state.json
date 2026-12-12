@@ -1344,6 +1344,52 @@
       "snapshot": "67191ff512df2375fbbcabd897476ad3e734aaa6",
       "sourceSha": "73c62b80d00d907d8b11cca7aeff7f3c02e980d5"
     },
+    "c7027db2ad50f6863211bcf8c2c8bd318d4df7c1a6c5d730e75e4d248b281151": {
+      "archive": "41ad147b17f23642f4550284ff0b903c023d725d",
+      "chartSha": "782f4747345443079da1d2025f2e3bc2e65f1076",
+      "deploymentContract": 2,
+      "id": "c7027db2ad50f6863211bcf8c2c8bd318d4df7c1a6c5d730e75e4d248b281151",
+      "image": "registry.neomatik.eu/skymist/bgs@sha256:acd318ee512f4c25395fb9d92617304c586827fd665bcd43fa225edd7147dd1f",
+      "jobs": [
+        "skymist-bgs-bootstrap",
+        "skymist-bgs-migrate"
+      ],
+      "provides": {
+        "account-schema": 1,
+        "admin-request-protocol": 1,
+        "battlenet-15595": 1,
+        "battlenet-26972": 1,
+        "staff-schema": 1
+      },
+      "requires": {
+        "operator": {
+          "realm-directory-schema": 4
+        }
+      },
+      "runAttempt": 1,
+      "runId": 48969272281,
+      "schemaMigrations": [
+        "20180807123421-create-account.js",
+        "20180807124823-create-game-account.js",
+        "20180807151827-add-account-id.js",
+        "20180904090832-add-expansion.js",
+        "20180904090839-add-billing.js",
+        "20180909163237-add-tutorial-data.js",
+        "20261102000000-administration.js",
+        "20261103000000-realm-gameplay.js",
+        "20261103000001-immutable-game-expansion.js",
+        "20261103000002-realm-permissions.js",
+        "20261103000003-staged-realm-reservations.js",
+        "20261103000004-realm-process-permits.js",
+        "20261103000005-game-account-options.js",
+        "20261103000006-account-restoration.js",
+        "20261105000000-wow-license-identity.js",
+        "20261108000000-admin-request-list-index.js",
+        "20261213000000-support-staff.js"
+      ],
+      "service": "bgs",
+      "sourceSha": "614234644ea52d5667c253553b0ac39d4fee56c3"
+    },
     "c8b3a662a81f3677d500d6d55e14287f6594ca9f57c429ddda80f7e1abb2cf15": {
       "archive": "94c0c7dc6fc852197c2f35aa464641e7bb0057e4",
       "chartSha": "c5aa4ab509ad63c8e2e03c3e17b0668b3c0ef924",
