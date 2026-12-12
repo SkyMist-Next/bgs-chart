@@ -7,7 +7,7 @@ database:
 gitops:
   enabled: true
 image:
-  digest: sha256:acd318ee512f4c25395fb9d92617304c586827fd665bcd43fa225edd7147dd1f
+  digest: sha256:98b081a753180c6ad758752fbe16b30c3aa13612bfa79284b659cb114878d367
   repository: registry.neomatik.eu/skymist/bgs
   tag: ''
 imagePullSecrets:

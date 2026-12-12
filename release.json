@@ -1,13 +1,14 @@
 {
   "chartSha": "782f4747345443079da1d2025f2e3bc2e65f1076",
   "deploymentContract": 2,
-  "id": "c7027db2ad50f6863211bcf8c2c8bd318d4df7c1a6c5d730e75e4d248b281151",
-  "image": "registry.neomatik.eu/skymist/bgs@sha256:acd318ee512f4c25395fb9d92617304c586827fd665bcd43fa225edd7147dd1f",
+  "id": "3e4800d6c0c2cb158f922785704d11e4438fb42ca2e4e04e9aefaa63060c419d",
+  "image": "registry.neomatik.eu/skymist/bgs@sha256:98b081a753180c6ad758752fbe16b30c3aa13612bfa79284b659cb114878d367",
   "provides": {
     "account-schema": 1,
     "admin-request-protocol": 1,
     "battlenet-15595": 1,
     "battlenet-26972": 1,
+    "journal-context-schema": 1,
     "staff-schema": 1
   },
   "requires": {
@@ -16,7 +17,7 @@
     }
   },
   "runAttempt": 1,
-  "runId": 48969272281,
+  "runId": 48970470644,
   "schemaMigrations": [
     "20180807123421-create-account.js",
     "20180807124823-create-game-account.js",
@@ -34,8 +35,9 @@
     "20261103000006-account-restoration.js",
     "20261105000000-wow-license-identity.js",
     "20261108000000-admin-request-list-index.js",
-    "20261213000000-support-staff.js"
+    "20261213000000-support-staff.js",
+    "20261213000001-support-journal.js"
   ],
   "service": "bgs",
-  "sourceSha": "614234644ea52d5667c253553b0ac39d4fee56c3"
+  "sourceSha": "a443776c2b5ff69ddac3cd512e95e9251a49940f"
 }
