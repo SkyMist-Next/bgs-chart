@@ -19,7 +19,8 @@
     "20261213000000-support-staff.js",
     "20261213000001-support-journal.js",
     "20261213000002-support-sanctions.js",
-    "20261213000003-account-logins.js"
+    "20261213000003-account-logins.js",
+    "20261214000000-support-list-indexes.js"
   ],
   "baseline": "aff0deb8d2ee4e07ed594022bffafeb7bc23e29b49b5ea55b40fa9ee9d254e19",
   "candidates": {
@@ -846,7 +847,14 @@
   "enabled": true,
   "lastSuccessful": "01ad46c0686ef01780541636647a0e79816c93f412678d659562a435023e6bb9",
   "paused": null,
-  "pending": null,
+  "pending": {
+    "deadline": 1797094366,
+    "healthySince": null,
+    "lastObserved": null,
+    "release": "8fd492a30665e7b329e5ce5948ce8ad3ba3537d5997c0c7421bf2508ee7e6d79",
+    "revision": null,
+    "started": 1797092566
+  },
   "releases": {
     "01ad46c0686ef01780541636647a0e79816c93f412678d659562a435023e6bb9": {
       "archive": "6ef411dfec26ac20078f4c01c6d721dd168c3ac6",
