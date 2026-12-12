@@ -713,7 +713,7 @@
     "healthySince": null,
     "lastObserved": null,
     "release": "24bad95dcb49d884fb2c5d548fa75e0be1b1eedee9d66cdd64849142e44b2d7b",
-    "revision": null,
+    "revision": "593b3a249a7334925c9284c31c61830cf68209ce",
     "started": 1797077008
   },
   "releases": {
@@ -811,6 +811,7 @@
         "20261213000002-support-sanctions.js"
       ],
       "service": "bgs",
+      "snapshot": "593b3a249a7334925c9284c31c61830cf68209ce",
       "sourceSha": "4df11ad4243645c7f22a5e588555eb4ed315ab8d"
     },
     "2cc3367478fe7bf0b86b2511e7833069545db246abc09bf26218c931d1f7c719": {
