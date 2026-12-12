@@ -669,7 +669,7 @@
     "healthySince": null,
     "lastObserved": null,
     "release": "3e4800d6c0c2cb158f922785704d11e4438fb42ca2e4e04e9aefaa63060c419d",
-    "revision": null,
+    "revision": "23d5181cd3af2dc9cb378af2ccf4d3d4a192d62d",
     "started": 1797076343
   },
   "releases": {
@@ -945,6 +945,7 @@
         "20261213000001-support-journal.js"
       ],
       "service": "bgs",
+      "snapshot": "23d5181cd3af2dc9cb378af2ccf4d3d4a192d62d",
       "sourceSha": "a443776c2b5ff69ddac3cd512e95e9251a49940f"
     },
     "570fb06b27c66785554e157045f3dbf3819ea101d811aa1c364b037079c34f63": {
