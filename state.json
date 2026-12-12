@@ -752,16 +752,9 @@
     }
   },
   "enabled": true,
-  "lastSuccessful": "24bad95dcb49d884fb2c5d548fa75e0be1b1eedee9d66cdd64849142e44b2d7b",
+  "lastSuccessful": "6c5940eb86eee5e89c9b6c5a80bc4666b4d5fb3f8da61bdc51dc5c5fae8860ff",
   "paused": null,
-  "pending": {
-    "deadline": 1797079707,
-    "healthySince": 1797078303,
-    "lastObserved": 1797078418,
-    "release": "6c5940eb86eee5e89c9b6c5a80bc4666b4d5fb3f8da61bdc51dc5c5fae8860ff",
-    "revision": "d717e6182c37a08ea9269b9e636543bc3825def2",
-    "started": 1797077907
-  },
+  "pending": null,
   "releases": {
     "08ef4a1ffa3ea904bffad68acef666f7d0b0af15cb91060c6e8fd706aafa2936": {
       "archive": "da3bb5d2013eb0db16707d55dc1477019a087e4b",
