@@ -16,7 +16,8 @@
     "20261103000006-account-restoration.js",
     "20261105000000-wow-license-identity.js",
     "20261108000000-admin-request-list-index.js",
-    "20261213000000-support-staff.js"
+    "20261213000000-support-staff.js",
+    "20261213000001-support-journal.js"
   ],
   "baseline": "aff0deb8d2ee4e07ed594022bffafeb7bc23e29b49b5ea55b40fa9ee9d254e19",
   "candidates": {
@@ -663,7 +664,14 @@
   "enabled": true,
   "lastSuccessful": "c7027db2ad50f6863211bcf8c2c8bd318d4df7c1a6c5d730e75e4d248b281151",
   "paused": null,
-  "pending": null,
+  "pending": {
+    "deadline": 1797078143,
+    "healthySince": null,
+    "lastObserved": null,
+    "release": "3e4800d6c0c2cb158f922785704d11e4438fb42ca2e4e04e9aefaa63060c419d",
+    "revision": null,
+    "started": 1797076343
+  },
   "releases": {
     "08ef4a1ffa3ea904bffad68acef666f7d0b0af15cb91060c6e8fd706aafa2936": {
       "archive": "da3bb5d2013eb0db16707d55dc1477019a087e4b",
@@ -1802,6 +1810,7 @@
   },
   "schemaFloor": {
     "account-schema": 1,
+    "journal-context-schema": 1,
     "staff-schema": 1
   },
   "version": 1
