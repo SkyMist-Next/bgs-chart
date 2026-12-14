@@ -999,7 +999,7 @@
     "healthySince": null,
     "lastObserved": null,
     "release": "6a7d7dccde61fa76fe91a101cdf8f12737e29505e6c78c54f219b73351eb2925",
-    "revision": null,
+    "revision": "4ca57d1113398de6bb3654aaff83040479b02821",
     "started": 1797218274
   },
   "releases": {
@@ -1573,6 +1573,7 @@
         "20261214000002-support-cases.js"
       ],
       "service": "bgs",
+      "snapshot": "4ca57d1113398de6bb3654aaff83040479b02821",
       "sourceSha": "45d35393c8a1e1abc71efd3c0890564b5eff1e7e"
     },
     "6c5940eb86eee5e89c9b6c5a80bc4666b4d5fb3f8da61bdc51dc5c5fae8860ff": {
