@@ -1098,8 +1098,8 @@
   "paused": null,
   "pending": {
     "deadline": 1797225485,
-    "healthySince": null,
-    "lastObserved": 1797224099,
+    "healthySince": 1797224116,
+    "lastObserved": 1797224116,
     "release": "4e3de3183988976a10bb986828c9615efc3c89350a337ad436da6a8340140bc6",
     "revision": "da4cafde796dc39dbeb49a3b5aae9d89c73e1d11",
     "started": 1797223685
