@@ -118,6 +118,57 @@
       "service": "bgs",
       "sourceSha": "ab19582edfce65b190c4848b7b08a642b0a8eabb"
     },
+    "189226c5b98e630575deff1126e6c8d4907dfabda37e517276dfeb006e468a1c": {
+      "deploymentContract": 2,
+      "image": "registry.neomatik.eu/skymist/bgs@sha256:31f0b6f972a895efcdc593efcba832fbd146f99594efe7b4c4041110bd30db0f",
+      "provides": {
+        "account-schema": 1,
+        "admin-request-protocol": 1,
+        "battlenet-15595": 1,
+        "battlenet-26972": 1,
+        "case-schema": 1,
+        "journal-context-schema": 1,
+        "login-history-schema": 1,
+        "sanction-schema": 1,
+        "staff-schema": 1,
+        "support-intake": 1,
+        "support-list-indexes": 1
+      },
+      "requires": {
+        "operator": {
+          "realm-directory-schema": 4
+        }
+      },
+      "runAttempt": 1,
+      "runId": 49216026411,
+      "schemaMigrations": [
+        "20180807123421-create-account.js",
+        "20180807124823-create-game-account.js",
+        "20180807151827-add-account-id.js",
+        "20180904090832-add-expansion.js",
+        "20180904090839-add-billing.js",
+        "20180909163237-add-tutorial-data.js",
+        "20261102000000-administration.js",
+        "20261103000000-realm-gameplay.js",
+        "20261103000001-immutable-game-expansion.js",
+        "20261103000002-realm-permissions.js",
+        "20261103000003-staged-realm-reservations.js",
+        "20261103000004-realm-process-permits.js",
+        "20261103000005-game-account-options.js",
+        "20261103000006-account-restoration.js",
+        "20261105000000-wow-license-identity.js",
+        "20261108000000-admin-request-list-index.js",
+        "20261213000000-support-staff.js",
+        "20261213000001-support-journal.js",
+        "20261213000002-support-sanctions.js",
+        "20261213000003-account-logins.js",
+        "20261214000000-support-list-indexes.js",
+        "20261214000001-sanction-import.js",
+        "20261214000002-support-cases.js"
+      ],
+      "service": "bgs",
+      "sourceSha": "8bd9495f0ce646083b1e7b9e59b5f87ce83a66a1"
+    },
     "18f4eb9a8d3fbf1c56f5aad4ece1b96d2b74f4bbebbc7b2c72ace06e2904feea": {
       "deploymentContract": 2,
       "image": "registry.neomatik.eu/skymist/bgs@sha256:35469717fa73282a2b593fd60ef1b29353b6f9e4bf7b0b39172f28c88f235f6f",
