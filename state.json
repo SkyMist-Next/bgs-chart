@@ -1963,6 +1963,64 @@
       "snapshot": "59c77c291c2c0069b7c7a201457c3c8b7f0405a0",
       "sourceSha": "ab19582edfce65b190c4848b7b08a642b0a8eabb"
     },
+    "98d4cc60132a6aa8c519833b6c147525cce5c14b781b994bc558df49ce5cc24c": {
+      "archive": "788981bdf535f961cb292de34a2c3f1e52657514",
+      "chartSha": "782f4747345443079da1d2025f2e3bc2e65f1076",
+      "deploymentContract": 2,
+      "id": "98d4cc60132a6aa8c519833b6c147525cce5c14b781b994bc558df49ce5cc24c",
+      "image": "registry.neomatik.eu/skymist/bgs@sha256:35469717fa73282a2b593fd60ef1b29353b6f9e4bf7b0b39172f28c88f235f6f",
+      "jobs": [
+        "skymist-bgs-bootstrap",
+        "skymist-bgs-migrate"
+      ],
+      "provides": {
+        "account-schema": 1,
+        "admin-request-protocol": 1,
+        "battlenet-15595": 1,
+        "battlenet-26972": 1,
+        "case-schema": 1,
+        "journal-context-schema": 1,
+        "login-history-schema": 1,
+        "sanction-schema": 1,
+        "staff-schema": 1,
+        "support-intake": 1,
+        "support-list-indexes": 1
+      },
+      "requires": {
+        "operator": {
+          "realm-directory-schema": 4
+        }
+      },
+      "runAttempt": 1,
+      "runId": 49212443393,
+      "schemaMigrations": [
+        "20180807123421-create-account.js",
+        "20180807124823-create-game-account.js",
+        "20180807151827-add-account-id.js",
+        "20180904090832-add-expansion.js",
+        "20180904090839-add-billing.js",
+        "20180909163237-add-tutorial-data.js",
+        "20261102000000-administration.js",
+        "20261103000000-realm-gameplay.js",
+        "20261103000001-immutable-game-expansion.js",
+        "20261103000002-realm-permissions.js",
+        "20261103000003-staged-realm-reservations.js",
+        "20261103000004-realm-process-permits.js",
+        "20261103000005-game-account-options.js",
+        "20261103000006-account-restoration.js",
+        "20261105000000-wow-license-identity.js",
+        "20261108000000-admin-request-list-index.js",
+        "20261213000000-support-staff.js",
+        "20261213000001-support-journal.js",
+        "20261213000002-support-sanctions.js",
+        "20261213000003-account-logins.js",
+        "20261214000000-support-list-indexes.js",
+        "20261214000001-sanction-import.js",
+        "20261214000002-support-cases.js"
+      ],
+      "service": "bgs",
+      "sourceSha": "ddde91728dc5a1e1c33c1be0c2c5f27d202dfebb"
+    },
     "a55b9bf5fcf1e9c491ad8579ea671e15f252734da24fb6bef34b639d23612d07": {
       "archive": "8bb7a5d6d7d58f67beafe3e67a8f4234b6eb1df7",
       "chartSha": "555bbc8e238aa390473824fbb716b3678aef5568",
