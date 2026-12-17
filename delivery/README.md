@@ -56,6 +56,16 @@ self-heal replaces it with a partial sync of the same revision, the recorded
 hook Jobs are checked live instead and must have been created after the
 delivery attempt started. Each observation prints what it is waiting for.
 
+Before a release is reserved, the registry is asked whether it still has the
+application image. If it does not, or cannot be asked, nothing is deployed and
+delivery is not paused: the run fails with the reason, and later scheduled runs
+only report it. The check uses the `REGISTRY_READER_USER` and
+`REGISTRY_READER_PASSWORD` secrets of the `skymist-delivery` environment, a Harbor
+robot account that can only pull from the `skymist` project. Without them the
+check is skipped and the run says so. It also applies to a recovery. An image
+can disappear while it is deployed, because the registry's retention rule counts
+pushes and not use.
+
 ## Recovery
 
 Inspect `delivery-state/state.json`, the failed Actions run, and the Argo
