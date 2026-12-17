@@ -48,6 +48,8 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
           RECOVERY_RELEASE: ${{ inputs.release }}
+          REGISTRY_READER_USER: ${{ secrets.REGISTRY_READER_USER }}
+          REGISTRY_READER_PASSWORD: ${{ secrets.REGISTRY_READER_PASSWORD }}
         run: python delivery/reconcile.py --recover "$RECOVERY_RELEASE"
       # A cancelled container job may be killed before reconcile's finally runs.
       # Release only a lease this run attempt still owns; a pending deploy resumes later.

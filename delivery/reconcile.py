@@ -9,6 +9,7 @@ import time
 import urllib.error
 from github import GitHub, Lease
 from model import SERVICES, compatible, enqueue, initial, observe, release, reserve, select
+from registry import image_problem
 from snapshot import prepare, stamp_attempt
 from verify import evidence, diagnostics, kube
 
@@ -91,6 +92,13 @@ def main():
                 report('Waiting: '+reason);return
             if not args.recover and target['id']==state['lastSuccessful']:
                 report('Release already accepted: '+state['lastSuccessful']);return
+            problem=image_problem(target['image'])
+            if problem:
+                report('Not deployed: '+problem)
+                # Nothing was reserved, so delivery is not paused. The run that asked for
+                # the deployment fails; the periodic runs after it only report.
+                if os.environ.get('GITHUB_EVENT_NAME')=='schedule':return
+                raise RuntimeError('Not deployed: '+problem)
             # A recovery uses the original exact snapshot contents, not today's chart.
             if args.recover:
                 files={}
